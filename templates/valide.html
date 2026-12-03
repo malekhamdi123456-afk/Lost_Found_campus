@@ -1,0 +1,51 @@
+{% extends "layout.html" %}
+
+{% block title %}Moderation{% endblock %}
+
+{% block main %}
+    <section class="admin-section">
+        <h2 class="section-title">WAITING FOR VALIDATION ({{ pending | length }})</h2>
+        <div class="cards">
+            {% for item in pending %}
+                <div class="container">
+                    {% if item.photo %}
+                        <img src="{{ url_for('static', filename='uploads/' + item.photo) }}" alt="Photo of {{ item.name }}">
+                    {% endif %}
+                    <span class="badge {{ item.type }}">{{ item.type | upper }}</span>
+                    <h2>{{ item.name }}</h2>
+                    <p>{{ item.category }}, {{ item.place }}, {{ item.item_date }}</p>
+                    <p>Description: {{ item.description }}</p>
+                    <p>phone: {{ item.phone }}</p>
+                    <form action="{{ url_for('valid') }}" method="POST" class="actions">
+                        <input type="hidden" name="id" value="{{ item.id }}">
+                        <button type="submit" name="action" value="approve">APPROVE</button>
+                        <button type="submit" name="action" value="reject" class="danger"
+                                data-confirm="Delete this post for good?">REJECT</button>
+                    </form>
+                </div>
+            {% else %}
+                <p class="empty">No post is waiting.</p>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="admin-section">
+        <h2 class="section-title">PUBLISHED POSTS ({{ approved | length }})</h2>
+        <div class="cards">
+            {% for item in approved %}
+                <div class="container">
+                    <span class="badge {{ item.type }}">{{ item.type | upper }}</span>
+                    <h2><a href="{{ url_for('item', item_id=item.id) }}">{{ item.name }}</a></h2>
+                    <p>{{ item.category }}, {{ item.place }}, {{ item.item_date }}</p>
+                    <form action="{{ url_for('valid') }}" method="POST" class="actions">
+                        <input type="hidden" name="id" value="{{ item.id }}">
+                        <button type="submit" name="action" value="returned"
+                                data-confirm="Mark this item as returned? It will leave the home page.">RETURNED TO OWNER</button>
+                    </form>
+                </div>
+            {% else %}
+                <p class="empty">No published post.</p>
+            {% endfor %}
+        </div>
+    </section>
+{% endblock %}

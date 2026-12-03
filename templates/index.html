@@ -1,0 +1,40 @@
+{% extends "layout.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block main %}
+    {# Search bar and filters. They use GET, so the URL can be shared. #}
+    <form action="{{ url_for('index') }}" method="GET" class="filters">
+        <input type="search" name="q" placeholder="Search: name, description, place" value="{{ filters.q }}" autocomplete="off">
+        <select name="type">
+            <option value="">Lost and found</option>
+            <option value="lost" {% if filters.type == "lost" %}selected{% endif %}>Lost</option>
+            <option value="found" {% if filters.type == "found" %}selected{% endif %}>Found</option>
+        </select>
+        <select name="category">
+            <option value="">All categories</option>
+            {% for category in categories %}
+                <option value="{{ category.id }}" {% if filters.category == category.id|string %}selected{% endif %}>{{ category.name }}</option>
+            {% endfor %}
+        </select>
+        <label>Since <input type="date" name="since" value="{{ filters.since }}"></label>
+        <button type="submit">SEARCH</button>
+        <a href="{{ url_for('index') }}" class="reset">RESET</a>
+    </form>
+
+    <div class="cards">
+        {% for item in items %}
+            <a class="container card-link" href="{{ url_for('item', item_id=item.id) }}">
+                {% if item.photo %}
+                    <img src="{{ url_for('static', filename='uploads/' + item.photo) }}" alt="Photo of {{ item.name }}">
+                {% endif %}
+                <span class="badge {{ item.type }}">{{ item.type | upper }}</span>
+                <h2>{{ item.name }}</h2>
+                <p>{{ item.category }}, {{ item.place }}, {{ item.item_date }}</p>
+                <p>Description: {{ item.description | truncate(90) }}</p>
+            </a>
+        {% else %}
+            <p class="empty">No posts found.</p>
+        {% endfor %}
+    </div>
+{% endblock %}

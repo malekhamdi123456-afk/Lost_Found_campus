@@ -1,0 +1,16 @@
+{% extends "layout.html" %}
+
+{% block title %}Log in{% endblock %}
+
+{% block main %}
+    <form action="{{ url_for('login') }}" method="POST" class="login check-form">
+        <h2>ADMIN LOGIN</h2>
+        <input type="text" name="username" placeholder="username" autofocus autocomplete="off"
+               data-required="You have to add a username">
+        <input type="password" name="password" placeholder="password" autocomplete="off"
+               data-required="You have to add a password">
+        {% if error %}<span class="message error">{{ error }}</span>{% endif %}
+        <button type="submit">LOG IN</button>
+        <span class="form-error"></span>
+    </form>
+{% endblock %}

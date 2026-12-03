@@ -1,0 +1,22 @@
+{% extends "layout.html" %}
+
+{% block title %}{{ item.name }}{% endblock %}
+
+{% block main %}
+    <div class="container detail">
+        {% if item.photo %}
+            <img src="{{ url_for('static', filename='uploads/' + item.photo) }}" alt="Photo of {{ item.name }}">
+        {% endif %}
+        <span class="badge {{ item.type }}">{{ item.type | upper }}</span>
+        <h2>{{ item.name }}</h2>
+        <p>Category: {{ item.category }}</p>
+        <p>Place: {{ item.place }}</p>
+        <p>Date: {{ item.item_date }}</p>
+        <p>Description: {{ item.description }}</p>
+        <p>Contact: <a href="tel:{{ item.phone | replace(' ', '') }}">{{ item.phone }}</a></p>
+        {% if item.status != "approved" %}
+            <p class="status">Status: {{ item.status }}</p>
+        {% endif %}
+        <a href="{{ url_for('index') }}">BACK</a>
+    </div>
+{% endblock %}

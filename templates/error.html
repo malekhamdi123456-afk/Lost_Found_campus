@@ -1,0 +1,11 @@
+{% extends "layout.html" %}
+
+{% block title %}Error {{ code }}{% endblock %}
+
+{% block main %}
+    <div class="container">
+        <h2>ERROR {{ code }}</h2>
+        <p>{{ message }}</p>
+        <a href="{{ url_for('index') }}">BACK TO HOME</a>
+    </div>
+{% endblock %}

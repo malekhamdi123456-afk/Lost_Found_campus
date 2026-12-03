@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+venv/
+.venv/
+
+# Created by the app when it runs
+flask_session/
+*.db
+
+# Photos uploaded by users (keep the empty folder)
+static/uploads/*
+!static/uploads/.gitkeep
+
+
+# Office lock files (when a document is open)
+~$*

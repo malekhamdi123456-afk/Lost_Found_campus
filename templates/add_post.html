@@ -1,0 +1,48 @@
+{% extends "layout.html" %}
+
+{% block title %}Add post{% endblock %}
+
+{% block main %}
+    {# enctype is needed to send the photo file #}
+    <form action="{{ url_for('add') }}" method="POST" id="fr" class="check-form" enctype="multipart/form-data">
+        <h2>LOST OR FOUND?</h2>
+        <select name="type" data-required="Choose lost or found.">
+            <option value="">Choose</option>
+            <option value="lost" {% if form.type == "lost" %}selected{% endif %}>I lost it</option>
+            <option value="found" {% if form.type == "found" %}selected{% endif %}>I found it</option>
+        </select>
+
+        <h2>ITEM NAME</h2>
+        <input type="text" name="name" placeholder="ITEM NAME" maxlength="80" autocomplete="off" autofocus
+               value="{{ form.name }}" data-required="The item name is required.">
+
+        <h2>CATEGORY</h2>
+        <select name="category_id" data-required="Choose a category.">
+            <option value="">Choose</option>
+            {% for category in categories %}
+                <option value="{{ category.id }}" {% if form.category_id == category.id|string %}selected{% endif %}>{{ category.name }}</option>
+            {% endfor %}
+        </select>
+
+        <h2>DESCRIPTION</h2>
+        <textarea name="description" placeholder="Color, brand, anything that helps" maxlength="500" rows="4"
+                  data-required="The description is required.">{{ form.description }}</textarea>
+
+        <h2>PLACE</h2>
+        <input type="text" name="place" placeholder="Library, room 12, cafeteria..." maxlength="100" autocomplete="off"
+               value="{{ form.place }}" data-required="The place is required.">
+
+        <h2>DATE</h2>
+        <input type="date" name="item_date" value="{{ form.item_date }}" data-required="The date is required.">
+
+        <h2>PHONE NUMBER</h2>
+        <input type="tel" name="phone" placeholder="PHONE NUMBER" autocomplete="off"
+               value="{{ form.phone }}" data-required="The phone number is required.">
+
+        <h2>PHOTO (OPTIONAL, 2 MB MAX)</h2>
+        <input type="file" name="photo" accept="image/png, image/jpeg, image/gif, image/webp" id="photo">
+
+        <button type="submit">ADD</button>
+        <span class="form-error"></span>
+    </form>
+{% endblock %}
