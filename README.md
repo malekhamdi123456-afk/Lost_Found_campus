@@ -1,8 +1,12 @@
 # LOST AND FOUND CAMPUS
 
+A website where students of ISI Ariana post lost or found items, search them, and get them back. Every post is checked by an admin before it is shown.
+
+Mini-project for the course *Outils de travail collaboratif (Génie logiciel)*, by Malek Hamdi, 2026.
+
 #### Video Demo: https://youtu.be/1dlgf6ZXPug
 
-#### Description:
+## Description
 
 Lost and Found Campus is a website that helps students find things they lost on campus.
 
@@ -25,14 +29,37 @@ To stop spam, every post is checked by an admin first. A post only shows on the 
 
 ## How to Run
 
-1. Install the packages: `pip install -r requirements.txt`
-2. Create an admin account: `python -m flask create-admin admin` (it asks for a password twice)
-3. Start the website: `python -m flask run`
-4. Open the link shown in the terminal (usually `http://127.0.0.1:5000`).
+You need Python 3 (tested with Python 3.13) and Git.
 
-The database file `lost_and_found.db` is created by itself from `schema.sql` the first time the app starts.
+1. Download the project:
+   ```
+   git clone https://github.com/malekhamdi123456-afk/Lost_Found_campus.git
+   cd Lost_Found_campus
+   ```
+2. (Optional but recommended) Create a virtual environment, so the packages stay inside the project:
+   ```
+   python -m venv .venv
+   .venv\Scripts\activate        (Windows)
+   source .venv/bin/activate     (Mac / Linux)
+   ```
+3. Install the packages: `pip install -r requirements.txt`
+4. Create an admin account: `python -m flask create-admin admin` (it asks for a password twice)
+5. Start the website: `python -m flask run`
+6. Open the link shown in the terminal (usually `http://127.0.0.1:5000`).
 
 On Windows, use `python -m flask ...` instead of `flask ...`, because the `flask` command is often not found.
+
+### Why is there no database in this repository?
+
+The file `lost_and_found.db` is not on GitHub on purpose (it is listed in `.gitignore`):
+
+- It holds data, not code: the posts, the phone numbers people typed and the admin's password hash. Personal data should not be public.
+- Everyone who installs the app should start with their own clean database.
+- The database changes every time someone uses the site, so it would create a new change in Git all the time.
+
+This is not a problem, because the app builds the database by itself. The first time you run `create-admin` or `flask run`, the app sees that `lost_and_found.db` does not exist and creates it from `schema.sql`, with the three tables and the seven categories. The home page is empty at first: you add posts with **Add Post** and approve them as the admin.
+
+For the same reasons, the photos sent by users (`static/uploads/`) and the session files (`flask_session/`) are not on GitHub either. The folders are created when the app runs.
 
 ## How to Run the Tests
 
