@@ -112,6 +112,7 @@ The website has five pages for everyone and one page for the admin.
   - `test_app.py`: functional tests, that use the website like a browser.
   - `conftest.py`: the setup shared by the tests.
 - `requirements.txt`: the Python packages you need to install.
+- `pytest.ini`: the test settings. It hides two harmless warnings that come from the cs50 library, which leaves a connection open on the temporary test databases.
 
 ## Database
 
